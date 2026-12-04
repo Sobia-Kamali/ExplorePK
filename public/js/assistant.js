@@ -22,14 +22,14 @@
   });
  };
  const add=(text,who='bot',tag='')=>{
-   const el=document.createElement('div');el.className='aiMsg '+who;el.textContent=text;
+   const el=document.createElement('div');el.className='aiMsg '+who;if(who==='bot')setMD(el,text);else el.textContent=text;
    if(tag){const t=document.createElement('span');t.className='toolTag';t.textContent=tag;el.appendChild(t)}
    messages.appendChild(el);messages.scrollTop=messages.scrollHeight;
    const x=activeSession();if(x){x.display=x.display||[];x.display.push({text,who,tag});x.updated=Date.now();if(who==='user'&&(!x.userStarted)){x.title=text.slice(0,46)+(text.length>46?'…':'');x.userStarted=true}save();renderSessions()}
    return el;
  };
  const setStatus=t=>status.textContent=t;
- const renderDisplay=items=>{messages.innerHTML='';(items||[]).forEach(m=>{const el=document.createElement('div');el.className='aiMsg '+(m.who||'bot');el.textContent=m.text||'';if(m.tag){const t=document.createElement('span');t.className='toolTag';t.textContent=m.tag;el.appendChild(t)}messages.appendChild(el)});messages.scrollTop=messages.scrollHeight};
+ const renderDisplay=items=>{messages.innerHTML='';(items||[]).forEach(m=>{const el=document.createElement('div');el.className='aiMsg '+(m.who||'bot');if((m.who||'bot')==='bot')setMD(el,m.text||'');else el.textContent=m.text||'';if(m.tag){const t=document.createElement('span');t.className='toolTag';t.textContent=m.tag;el.appendChild(t)}messages.appendChild(el)});messages.scrollTop=messages.scrollHeight};
  const setHeader=()=>{
   const title=agentContext?('Ask AI about '+agentContext.name):'Pakistan AI Travel Guide';
   panel.querySelector('.aiHead strong').textContent=title;
