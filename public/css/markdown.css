@@ -1,0 +1,22 @@
+/* Formatting for AI replies rendered from Markdown */
+.md{white-space:normal!important}
+.md>:first-child{margin-top:0!important}
+.md>:last-child{margin-bottom:0!important}
+.md p{margin:0 0 9px}
+.md h3,.md h4,.md h5,.md h6{margin:12px 0 5px;line-height:1.3;color:#174d3b;font-weight:800}
+.md h3{font-size:1.12em}.md h4{font-size:1.05em}.md h5,.md h6{font-size:1em}
+.md ul,.md ol{margin:0 0 9px;padding-left:20px}
+.md li{margin:3px 0}
+.md li.sub{margin-left:16px}
+.md strong{font-weight:800}
+.md hr{border:0;border-top:1px solid #dbe6dc;margin:10px 0}
+.md blockquote{margin:0 0 9px;padding:6px 12px;border-left:3px solid #c9a24a;background:#f7f3e8;border-radius:0 8px 8px 0}
+.md code{background:#eef3ec;padding:1px 5px;border-radius:5px;font-size:.92em}
+.md pre{margin:0 0 9px;padding:10px;background:#eef3ec;border-radius:10px;overflow-x:auto}
+.md pre code{background:none;padding:0}
+.md a{color:#1d6a50;text-decoration:underline}
+.md .mdTable{overflow-x:auto;margin:0 0 9px}
+.md table{border-collapse:collapse;font-size:.95em}
+.md th,.md td{border:1px solid #dbe6dc;padding:5px 9px;text-align:left}
+.md th{background:#f1f6ef}
+.aiMsg.user.md{color:#fff}
