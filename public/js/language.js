@@ -1,0 +1,36 @@
+(()=>{
+ const $=id=>document.getElementById(id),studio=$('languageStudio');
+ const from=$('langFrom'),to=$('langTo'),input=$('langInput'),result=$('langResult'),status=$('langStatus');
+ const names=['English','Urdu','Sindhi','Punjabi','Pashto','Balochi','Shina','Balti','Burushaski','Arabic','French','Spanish','German','Italian','Portuguese','Turkish','Chinese (Mandarin)','Japanese','Korean','Hindi','Bengali','Persian (Farsi)','Russian','Dutch','Swahili','Indonesian','Malay','Thai','Vietnamese','Greek','Ukrainian','Polish','Tamil','Telugu'];
+ names.forEach(n=>{const o=document.createElement('option');o.value=n;$('languageOptions').appendChild(o)});
+ 
+ const language=()=>$('learnLanguage').value,level=()=>$('learnLevel').value;
+ let completed=new Set(),practiceIndex=0;
+ const callAI=async(prompt,temperature=.35)=>{
+  const res=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:`You are a friendly, expert language teacher in ExplorePK Academy. Teach ${language()} to a ${level()} learner. Be accurate and encouraging. Use clear, short explanations, natural examples, transliteration/pronunciation where relevant, and explain grammar simply. Never invent linguistic rules. Adapt to the learner's level.`}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature}})});
+  if(!res.ok){const t=await res.text();throw new Error('AI request failed ('+res.status+'): '+t.slice(0,180))}
+  const d=await res.json(),out=d.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n').trim();if(!out)throw new Error('The AI returned an empty response.');return out;
+ };
+ const showBusy=(el,msg)=>{el.textContent=msg};
+ function updateProgress(){ $('courseTitle').textContent=language()+' learning path';$('lessonCount').textContent=completed.size+' of 3 lessons completed';$('courseProgress').style.width=(completed.size/3*100)+'%';$('levelPill').textContent=level();$('streakValue').textContent=completed.size?'1 day streak':'0 day streak'; }
+ function tab(name){document.querySelectorAll('.learnNav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('.learnTab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+name));}
+ document.querySelectorAll('.learnNav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+ $('learnLanguage').addEventListener('change',()=>{completed.clear();updateProgress();to.value=language();$('lessonOutput').innerHTML='<div class="emptyLesson">✨<h3>Your learning path starts here</h3><p>Choose a lesson above to begin.</p></div>';});
+ $('learnLevel').addEventListener('change',updateProgress);updateProgress();
+ document.querySelectorAll('[data-lesson]').forEach(b=>b.addEventListener('click',async()=>{
+  const id=b.dataset.lesson,title=b.querySelector('b').textContent,out=$('lessonOutput');b.disabled=true;out.textContent='Your AI teacher is preparing this lesson…';
+  try{const answer=await callAI(`Create a complete interactive mini-lesson titled "${title}" for ${language()} at ${level()} level. Include: 1) 5 useful words/phrases with meaning and pronunciation/transliteration, 2) one simple grammar point, 3) 3 natural example sentences with translations, 4) a tiny 3-question self-check with answers hidden under a clearly labelled answer key. Format with clear headings and readable spacing. Keep it practical and culturally appropriate.`);
+   out.innerHTML='';const h=document.createElement('div');h.className='generatedLesson';h.textContent=answer;out.appendChild(h);const done=document.createElement('button');done.className='primary completeLesson';done.textContent='✓ Mark lesson complete';done.onclick=()=>{completed.add(id);updateProgress();done.textContent='✓ Completed'};out.appendChild(done);
+  }catch(e){out.textContent=e.message}finally{b.disabled=false}
+ }));
+ const challenges=[`How would you greet someone politely in ${language()}?`,`Write a short sentence introducing yourself in ${language()}.`,`How do you ask where the nearest market is in ${language()}?`];
+ function newChallenge(){practiceIndex=(practiceIndex+1)%challenges.length;$('practicePrompt').textContent=challenges[practiceIndex];$('practiceAnswer').value='';$('practiceFeedback').textContent='Write your answer, then ask your AI teacher to check it.'}
+ $('newPractice').onclick=newChallenge;
+ $('checkPractice').onclick=async()=>{const a=$('practiceAnswer').value.trim(),fb=$('practiceFeedback');if(!a){fb.textContent='Write an answer first.';return}fb.textContent='Your AI teacher is checking your answer…';try{fb.textContent=await callAI(`Practice task: ${$('practicePrompt').textContent} Learner answer: ${a}. Check whether it is natural and grammatically correct ${language()}. Give a score out of 10, corrected version, explain mistakes kindly, and give one improved alternative.`)}catch(e){fb.textContent=e.message}};
+ $('translateBtn').onclick=async()=>{const v=input.value.trim();if(!v){status.textContent='Write a word, sentence or paragraph first.';return}status.textContent='Your AI teacher is translating and explaining…';$('translateBtn').disabled=true;try{result.textContent=await callAI(`Translate from ${from.value} to ${to.value}. Detect source if Auto-detect. Text: ${v}. Give: natural translation; pronunciation/transliteration where useful; literal meaning; grammar and word-choice explanation; one everyday example; and one small learning tip. Preserve exact meaning and tone.`);status.textContent='Translation complete · Read the explanation to learn the pattern.'}catch(e){status.textContent=e.message}finally{$('translateBtn').disabled=false}};
+ $('reverseBtn').onclick=()=>{if(from.value.toLowerCase()==='auto-detect'){from.value=to.value;to.value='English'}else{const x=from.value;from.value=to.value;to.value=x}};
+ $('clearLang').onclick=()=>{input.value='';result.textContent='Your translation, pronunciation and grammar notes will appear here.';status.textContent='Ready for another phrase.'};
+ $('tutorForm').onsubmit=async e=>{e.preventDefault();const v=$('tutorInput').value.trim();if(!v)return;const box=$('tutorMessages'),u=document.createElement('div');u.className='tutorBubble user';u.textContent=v;box.appendChild(u);$('tutorInput').value='';const a=document.createElement('div');a.className='tutorBubble';a.textContent='Thinking…';box.appendChild(a);box.scrollTop=box.scrollHeight;try{a.textContent=await callAI(`The learner asks: ${v}. Teach step by step. If they write in ${language()}, correct gently; otherwise answer in simple English and include ${language()} examples. Ask one short follow-up exercise at the end.`)}catch(err){a.textContent=err.message}box.scrollTop=box.scrollHeight};
+ window.openLanguage=(pid)=>{const preferred=pid==='sindh'?'Sindhi':pid==='punjab'?'Punjabi':pid==='khyber-pakhtunkhwa'?'Pashto':pid==='balochistan'?'Balochi':pid==='gilgit-baltistan'?'Shina':'Urdu';$('learnLanguage').value=preferred;to.value=preferred;updateProgress();studio.classList.add('open');tab('learn')};
+ $('languageLaunch').addEventListener('click',()=>{studio.classList.add('open');tab('learn')});$('langClose').addEventListener('click',()=>studio.classList.remove('open'));
+})();

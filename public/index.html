@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ExplorePK</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/overrides.css">
+</head><body><div id="app">
+<svg id="map" role="application" aria-label="Interactive physical map of Pakistan"><defs><clipPath id="clip"></clipPath></defs><g id="z"></g></svg>
+<div class="bar"><button id="home" aria-label="Back to main map">🗺️</button><h1>ExplorePK</h1><button id="pname" aria-live="polite"></button>
+<button id="languageLaunch" type="button">文 Language</button><button id="aiLaunch" type="button"><span class="spark">✦</span>AI Travel Guide</button>
+</div>
+<div id="info"></div><aside id="panel" aria-live="polite"></aside>
+<div class="ctl"><button id="zi" aria-label="Zoom in">＋</button><button id="zo" aria-label="Zoom out">－</button><button id="reset">Reset</button></div>
+<aside id="assistant" aria-label="AI travel guide">
+ <div class="aiHead"><div class="aiOrb">✦</div><div><strong>Pakistan AI Travel Guide</strong><small>Ask, explore and plan with an AI agent</small></div><button id="aiClose" aria-label="Close assistant">✕</button></div>
+ <div class="aiSessionBar"><div class="aiSessionHeading"><span>YOUR WORKSPACE</span><strong>Conversations</strong></div><button id="newAiChat" type="button" class="aiNewChat">＋ New chat</button></div>
+ <details class="aiHistoryDetails" open><summary>◷ Recent chats <span id="aiHistoryCount">0</span></summary><div id="aiHistoryList" class="aiHistoryList"><div class="aiHistoryEmpty">Your conversations will appear here.</div></div></details>
+ <div class="aiMessages" id="aiMessages" aria-live="polite">
+  <div class="aiMsg bot">Welcome to ExplorePK. Ask me anything about the selected place. I can explain its history, culture, geography, food, languages and places to visit.</div>
+ </div>
+ <div class="aiQuick"><button data-prompt="Give me a quick overview of Pakistan's regions">Explore regions</button><button data-prompt="Plan a 3-day trip in northern Pakistan">Plan a trip</button><button data-prompt="Find major cities in Sindh">Find cities</button></div>
+ <div class="aiStatus" id="aiStatus">Connecting to secure AI service…</div>
+ <form class="aiComposer" id="aiForm"><input id="aiInput" placeholder="Ask about places in Pakistan…" autocomplete="off"><button type="submit">Send ↑</button></form>
+</aside>
+<section id="languageStudio" aria-label="ExplorePK language learning studio">
+ <div class="learnShell">
+  <header class="learnHeader"><div><div class="learnBrand">✦ EXPLOREPK ACADEMY</div><h2>Language Studio</h2><p>Build real skills through short lessons, practice and conversations.</p></div><button id="langClose" class="alt" type="button">✕ Close</button></header>
+  <div class="learnProgress"><div><strong id="courseTitle">Your language journey</strong><span id="lessonCount">Your first lesson is waiting</span></div><div class="progressTrack"><i id="courseProgress"></i></div></div>
+  <div class="learnGrid">
+   <aside class="learnSidebar"><h3>Choose a language</h3><label>I'm learning<select id="learnLanguage"><option>Urdu</option><option>English</option><option>Sindhi</option><option>Punjabi</option><option>Pashto</option><option>Balochi</option><option>Arabic</option><option>French</option><option>Spanish</option><option>German</option><option>Japanese</option><option>Korean</option><option>Chinese (Mandarin)</option><option>Turkish</option><option>Hindi</option><option>Persian (Farsi)</option></select></label><label>My level<select id="learnLevel"><option>Beginner</option><option>Elementary</option><option>Intermediate</option><option>Advanced</option></select></label><div class="streakCard">🔥 <strong id="streakValue">0 day streak</strong><small>Practice a little every day</small></div><div class="learnNav"><button class="active" data-tab="learn">📚 Learn</button><button data-tab="practice">🎯 Practice</button><button data-tab="translate">⇄ Translate</button><button data-tab="tutor">✦ AI Tutor</button></div></aside>
+   <main class="learnMain">
+    <section class="learnTab active" id="tab-learn"><div class="sectionHeading"><div><span class="eyebrow">YOUR DAILY PATH</span><h3>Let's learn something new</h3><p>Short, guided lessons generated for your level.</p></div><span class="levelPill" id="levelPill">Beginner</span></div><div class="lessonPath"><button class="lessonTile" data-lesson="essentials"><span>01</span><b>Everyday essentials</b><small>Greetings, introductions and polite phrases</small><em>Start lesson →</em></button><button class="lessonTile" data-lesson="words"><span>02</span><b>Useful words</b><small>Learn vocabulary you can use today</small><em>Start lesson →</em></button><button class="lessonTile" data-lesson="sentences"><span>03</span><b>Build sentences</b><small>Word order and simple grammar</small><em>Start lesson →</em></button></div><div id="lessonOutput" class="lessonOutput"><div class="emptyLesson">✨<h3>Your learning path starts here</h3><p>Choose a lesson above. Your AI teacher will explain, give examples and check your understanding.</p></div></div></section>
+    <section class="learnTab" id="tab-practice"><span class="eyebrow">ACTIVE RECALL</span><h3>Practice what you've learned</h3><p>Answer a question in your own words. Your AI teacher will correct it and explain why.</p><div class="practiceCard"><div id="practicePrompt" class="practicePrompt">Ready for a quick challenge?</div><textarea id="practiceAnswer" placeholder="Type your answer here…"></textarea><div class="learnActions"><button id="newPractice">New challenge</button><button id="checkPractice" class="primary">Check my answer</button></div><div id="practiceFeedback" class="practiceFeedback">Your feedback will appear here.</div></div></section>
+    <section class="learnTab" id="tab-translate"><span class="eyebrow">TRANSLATION TOOL</span><h3>Understand meaning in context</h3><p>Translation supports your learning—see the natural phrase and learn how it works.</p><div class="translateCard"><div class="langFields"><label>From<input id="langFrom" list="languageOptions" value="Auto-detect"></label><label>To<input id="langTo" list="languageOptions" value="Urdu"></label><datalist id="languageOptions"></datalist></div><textarea id="langInput" placeholder="Write a word, sentence or paragraph…"></textarea><div class="learnActions"><button id="reverseBtn" class="alt">⇄ Reverse</button><button id="translateBtn" class="primary">Translate & explain</button><button id="clearLang" class="alt">Clear</button></div><div id="langResult" class="practiceFeedback">Your translation, pronunciation and grammar notes will appear here.</div><p id="langStatus" class="muted">Connect your Gemini API key in AI Travel Guide to activate your AI teacher.</p></div></section>
+    <section class="learnTab" id="tab-tutor"><span class="eyebrow">YOUR PERSONAL LANGUAGE COACH</span><h3>Talk to your AI tutor</h3><p>Ask about grammar, pronunciation, vocabulary, cultural context or anything confusing.</p><div class="tutorChat" id="tutorMessages"><div class="tutorBubble">Hello! Tell me what you want to learn, or ask me a question in your learning language. I'll guide you step by step.</div></div><form id="tutorForm" class="tutorComposer"><input id="tutorInput" placeholder="Ask your language tutor…"><button class="primary" type="submit">Send ↑</button></form></section>
+   </main>
+  </div>
+ </div>
+</section>
+</div>
+
+<section id="mapExploreFooter" aria-label="Map legend and exploration guide">
+ <div class="mapFooterInner">
+  <div class="mapFooterEyebrow">EXPLORE MORE OF PAKISTAN</div>
+  <h2>Every dot has a story.</h2>
+  <p>Explore Pakistan from its mountain valleys to its river plains and coastline. Select a province, zoom in, or tap a city name to open its guide.</p>
+  <div class="mapLegend">
+   <span><i class="legendDot capital"></i> Provincial / federal capitals</span>
+   <span><i class="legendDot major"></i> Major cities</span>
+   <span><i class="legendDot town"></i> Other mapped cities</span>
+  </div>
+  <div class="mapFooterTip"><span>✦</span><div><strong>Explore tip</strong><small>At overview zoom, all city locations appear as points. Zoom in to reveal more city names and select individual places.</small></div></div>
+ </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="js/provinces.js"></script>
+<script src="js/relief.js"></script>
+<script src="js/map.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/language.js"></script>
+
+
+
+
+
+
+</body></html>

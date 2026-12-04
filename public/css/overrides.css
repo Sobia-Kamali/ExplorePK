@@ -1,0 +1,12 @@
+/* Keep the map as the focal point; the supporting legend is intentionally compact. */
+#mapExploreFooter{padding:18px clamp(16px,4vw,36px) 20px}
+#mapExploreFooter .mapFooterInner{max-width:1120px}
+#mapExploreFooter h2{font-size:clamp(20px,3vw,27px);margin:4px 0}
+#mapExploreFooter p{margin-bottom:10px;font-size:13px}
+#mapExploreFooter .mapFooterTip{margin-top:10px;padding:10px 12px}
+@media(max-width:719px){
+ #mapExploreFooter{padding:9px 14px 12px}
+ #mapExploreFooter h2{font-size:17px}
+ #mapExploreFooter p,#mapExploreFooter .mapFooterTip{display:none}
+ .mapLegend{margin-top:6px}
+}
